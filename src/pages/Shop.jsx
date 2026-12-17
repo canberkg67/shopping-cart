@@ -1,16 +1,35 @@
 import ProductCard from "../components/ProductCard";
+import { getProducts } from "../services/products";
+import { useEffect, useState } from "react";
 import "./Shop.css";
 
-const products = [
-    { id: 1, name: "Everyday T-shirt", category: "Clothing", price: "$24" },
-    { id: 2, name: "Ceramic Mug", category: "Home & Living", price: "$18" },
-    { id: 3, name: "Canvas Tote", category: "Accessories", price: "$28" },
-    { id: 4, name: "Linen Shirt", category: "Clothing", price: "$42" },
-    { id: 5, name: "Candle Holder", category: "Home & Living", price: "$32" },
-    { id: 6, name: "Everyday Watch", category: "Accessories", price: "$68" },
-];
-
 export default function Shop() {
+    const [products, setProducts] = useState([]);
+    const [isLoading, setIsLoading] = useState(true);
+    const [error, setError] = useState("");
+
+    useEffect(() => {
+        let ignore = false;
+
+        getProducts()
+            .then((data) => {
+                if (!ignore) {
+                    setProducts(data);
+                    setIsLoading(false);
+                }
+            })
+            .catch((requestError) => {
+                if (!ignore) {
+                    setError(requestError.message);
+                    setIsLoading(false);
+                }
+            });
+
+        return () => {
+            ignore = true;
+        };
+    }, []);
+
     return (
         <main className="shop">
             <header className="shop-header">
@@ -25,7 +44,7 @@ export default function Shop() {
             <section className="shop-content" aria-labelledby="shop-products-title">
                 <div className="shop-heading">
                     <h2 id="shop-products-title">All products</h2>
-                    <p>{products.length} products</p>
+                    {!isLoading && !error && <p>{products.length} products</p>}
                 </div>
 
                 <form className="shop-controls" role="search">
@@ -60,16 +79,21 @@ export default function Shop() {
                     </label>
                 </form>
 
-                <div className="product-grid">
-                    {products.map((product) => (
-                        <ProductCard
-                            key={product.id}
-                            name={product.name}
-                            category={product.category}
-                            price={product.price}
-                        />
-                    ))}
-                </div>
+                {isLoading && <p>Loading products...</p>}
+                {error && <p role="alert">{error}</p>}
+                {!isLoading && !error && (
+                    <div className="product-grid">
+                        {products.map((product) => (
+                            <ProductCard
+                                key={product.id}
+                                name={product.title}
+                                category={product.category}
+                                price={`$${product.price}`}
+                                image={product.image}
+                            />
+                        ))}
+                    </div>
+                )}
             </section>
         </main>
     )
