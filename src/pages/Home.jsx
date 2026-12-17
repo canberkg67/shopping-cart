@@ -1,4 +1,5 @@
 import { Link } from "react-router";
+import "./Home.css";
 
 const categories = ["Clothing", "Home & Living", "Accessories"];
 
@@ -10,7 +11,7 @@ const featuredProducts = [
 
 export default function Home() {
     return (
-        <main>
+        <main className="home">
             <section className="hero" aria-labelledby="hero-title">
                 <p>Thoughtfully chosen for everyday life</p>
                 <h1 id="hero-title">Everyday essentials, made a little better.</h1>
@@ -21,7 +22,7 @@ export default function Home() {
                 <Link to="/shop">Explore the collection</Link>
             </section>
 
-            <section aria-labelledby="categories-title">
+            <section className="categories" aria-labelledby="categories-title">
                 <h2 id="categories-title">Shop by category</h2>
                 <ul>
                     {categories.map((category) => (
@@ -32,7 +33,7 @@ export default function Home() {
                 </ul>
             </section>
 
-            <section aria-labelledby="featured-title">
+            <section className="featured" aria-labelledby="featured-title">
                 <h2 id="featured-title">Featured products</h2>
                 <ul>
                     {featuredProducts.map((product) => (
@@ -53,7 +54,7 @@ export default function Home() {
                 </ul>
             </section>
 
-            <section aria-labelledby="promise-title">
+            <section className="promise" aria-labelledby="promise-title">
                 <h2 id="promise-title">A simpler way to shop.</h2>
                 <p>
                     Thoughtful finds, an easy checkout, and a shopping

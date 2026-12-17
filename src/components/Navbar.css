@@ -1,0 +1,43 @@
+.navbar {
+  width: min(1120px, calc(100% - 48px));
+  height: 76px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 32px;
+  border-bottom: 1px solid #deded8;
+}
+
+.navbar a {
+  position: relative;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.navbar a::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -6px;
+  left: 0;
+  height: 1px;
+  background: #171717;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 180ms ease;
+}
+
+.navbar a:hover::after,
+.navbar a:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+@media (max-width: 700px) {
+  .navbar {
+    width: min(100% - 32px, 1120px);
+    height: 68px;
+    gap: 20px;
+  }
+}
