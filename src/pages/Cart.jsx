@@ -3,7 +3,12 @@ import useCart from "../hooks/useCart";
 import "./Cart.css";
 
 export default function Cart() {
-    const { cartItems } = useCart();
+    const {
+        cartItems,
+        removeFromCart,
+        increaseQuantity,
+        decreaseQuantity,
+    } = useCart();
 
     return (
         <main className="cart">
@@ -34,9 +39,40 @@ export default function Cart() {
                                     <h2>{item.product.title}</h2>
                                     <p>${item.product.price}</p>
                                 </div>
-                                <p className="cart-item-quantity">
-                                    Quantity: {item.quantity}
-                                </p>
+                                <div className="cart-item-actions">
+                                    <div className="quantity-controls">
+                                        <button
+                                            type="button"
+                                            onClick={() =>
+                                                decreaseQuantity(item.product.id)
+                                            }
+                                            aria-label={`Decrease ${item.product.title} quantity`}
+                                        >
+                                            -
+                                        </button>
+                                        <span aria-live="polite">
+                                            {item.quantity}
+                                        </span>
+                                        <button
+                                            type="button"
+                                            onClick={() =>
+                                                increaseQuantity(item.product.id)
+                                            }
+                                            aria-label={`Increase ${item.product.title} quantity`}
+                                        >
+                                            +
+                                        </button>
+                                    </div>
+                                    <button
+                                        className="remove-item"
+                                        type="button"
+                                        onClick={() =>
+                                            removeFromCart(item.product.id)
+                                        }
+                                    >
+                                        Remove
+                                    </button>
+                                </div>
                             </article>
                         ))}
                     </div>

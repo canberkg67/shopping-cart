@@ -22,13 +22,50 @@ export function CartProvider({ children }) {
         });
     }
 
+    function removeFromCart(productId) {
+        setCartItems((currentItems) =>
+            currentItems.filter((item) => item.product.id !== productId),
+        );
+    }
+
+    function increaseQuantity(productId) {
+        setCartItems((currentItems) =>
+            currentItems.map((item) =>
+                item.product.id === productId
+                    ? { ...item, quantity: item.quantity + 1 }
+                    : item,
+            ),
+        );
+    }
+
+    function decreaseQuantity(productId) {
+        setCartItems((currentItems) =>
+            currentItems
+                .map((item) =>
+                    item.product.id === productId
+                        ? { ...item, quantity: item.quantity - 1 }
+                        : item,
+                )
+                .filter((item) => item.quantity > 0),
+        );
+    }
+
     const cartCount = cartItems.reduce(
         (total, item) => total + item.quantity,
         0,
     );
 
     return (
-        <CartContext.Provider value={{ cartItems, addToCart, cartCount }}>
+        <CartContext.Provider
+            value={{
+                cartItems,
+                addToCart,
+                removeFromCart,
+                increaseQuantity,
+                decreaseQuantity,
+                cartCount,
+            }}
+        >
             {children}
         </CartContext.Provider>
     );
