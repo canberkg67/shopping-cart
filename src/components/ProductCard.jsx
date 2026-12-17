@@ -1,3 +1,5 @@
+import "./productCard.css";
+
 export default function ProductCard({ name, category, price }) {
     return (
         <article className="product-card">
