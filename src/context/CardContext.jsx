@@ -55,11 +55,12 @@ export function CartProvider({ children }) {
         0,
     );
 
-    const cartTotal = cartItems.reduce(
-        (total, item) =>
-            total + Number(item.product.price) * item.quantity,
-        0,
-    );
+    const cartTotal = cartItems.reduce((total, item) => {
+        const price = Number(item.product.price);
+        const validPrice = Number.isFinite(price) ? price : 0;
+
+        return total + validPrice * item.quantity;
+    }, 0);
 
     return (
         <CartContext.Provider

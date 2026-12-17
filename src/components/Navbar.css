@@ -4,9 +4,31 @@
   margin: 0 auto;
   display: flex;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: space-between;
   gap: 32px;
   border-bottom: 1px solid #deded8;
+}
+
+.navbar .logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.navbar .logo img {
+  width: 32px;
+  height: 32px;
+}
+
+.navbar .logo h1 {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.navbar .nav-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
 }
 
 .navbar a {
@@ -15,7 +37,7 @@
   font-weight: 600;
 }
 
-.navbar a::after {
+.navbar a:not(.logo)::after {
   content: "";
   position: absolute;
   right: 0;
@@ -28,8 +50,8 @@
   transition: transform 180ms ease;
 }
 
-.navbar a:hover::after,
-.navbar a:focus-visible::after {
+.navbar a:not(.logo):hover::after,
+.navbar a:not(.logo):focus-visible::after {
   transform: scaleX(1);
   transform-origin: left;
 }
@@ -60,6 +82,14 @@
   .navbar {
     width: min(100% - 32px, 1120px);
     height: 68px;
-    gap: 20px;
+    gap: 12px;
+  }
+
+  .navbar .logo h1 {
+    font-size: 1rem;
+  }
+
+  .navbar .nav-links {
+    gap: 12px;
   }
 }
