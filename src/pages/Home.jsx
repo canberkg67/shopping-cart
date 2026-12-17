@@ -59,6 +59,9 @@ export default function Home() {
                         {featuredProducts.map((product) => (
                             <li key={product.id}>
                                 <article>
+                                    <div className="featured-image">
+                                        <img src={product.image} alt={product.title} />
+                                    </div>
                                     <p>{product.category}</p>
                                     <h3>{product.title}</h3>
                                     <p>${product.price}</p>
@@ -77,11 +80,13 @@ export default function Home() {
 
             <section className="promise" aria-labelledby="promise-title">
                 <h2 id="promise-title">A simpler way to shop.</h2>
-                <p>
-                    Thoughtful finds, an easy checkout, and a shopping
-                    experience designed around you.
-                </p>
-                <Link to="/shop">Browse all products</Link>
+                <div className="promise-content">
+                    <p>
+                        Thoughtful finds, an easy checkout, and a shopping
+                        experience designed around you.
+                    </p>
+                    <Link to="/shop">Browse all products</Link>
+                </div>
             </section>
         </main>
     )
