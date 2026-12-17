@@ -86,6 +86,7 @@ export default function Shop() {
                         {products.map((product) => (
                             <ProductCard
                                 key={product.id}
+                                product={product}
                                 name={product.title}
                                 category={product.category}
                                 price={`$${product.price}`}
