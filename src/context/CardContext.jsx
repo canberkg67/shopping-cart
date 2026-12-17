@@ -55,6 +55,12 @@ export function CartProvider({ children }) {
         0,
     );
 
+    const cartTotal = cartItems.reduce(
+        (total, item) =>
+            total + Number(item.product.price) * item.quantity,
+        0,
+    );
+
     return (
         <CartContext.Provider
             value={{
@@ -64,6 +70,7 @@ export function CartProvider({ children }) {
                 increaseQuantity,
                 decreaseQuantity,
                 cartCount,
+                cartTotal,
             }}
         >
             {children}

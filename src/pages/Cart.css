@@ -144,6 +144,17 @@
   text-underline-offset: 4px;
 }
 
+.cart-summary {
+  display: flex;
+  justify-content: flex-end;
+  gap: 24px;
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid #deded8;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
 @media (max-width: 700px) {
   .cart {
     width: min(100% - 32px, 1120px);

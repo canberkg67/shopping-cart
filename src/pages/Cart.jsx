@@ -8,6 +8,7 @@ export default function Cart() {
         removeFromCart,
         increaseQuantity,
         decreaseQuantity,
+        cartTotal,
     } = useCart();
 
     return (
@@ -75,6 +76,10 @@ export default function Cart() {
                                 </div>
                             </article>
                         ))}
+                    </div>
+                    <div className="cart-summary">
+                        <p>Total</p>
+                        <p>${cartTotal.toFixed(2)}</p>
                     </div>
                 </section>
             )}
