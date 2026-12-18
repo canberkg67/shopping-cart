@@ -28,7 +28,7 @@ describe("Navbar", () => {
     it("renders navigation links with the routes used by the app", () => {
         renderNavbar();
 
-        expect(screen.getByRole("link", { name: "Shopify" })).toHaveAttribute(
+        expect(screen.getByRole("link", { name: "Shopping Cart" })).toHaveAttribute(
             "href",
             "/",
         );
@@ -40,7 +40,7 @@ describe("Navbar", () => {
             "href",
             "/shop",
         );
-        expect(screen.getByRole("link", { name: /Cart/i })).toHaveAttribute(
+        expect(screen.getByRole("link", { name: /^Cart/i })).toHaveAttribute(
             "href",
             "/cart",
         );

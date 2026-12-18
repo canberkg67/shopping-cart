@@ -10,7 +10,7 @@ export default function Navbar() {
         <nav className="navbar">
             <Link className="logo" to="/">
                 <img src={tiendaLogo} alt="" />
-                <h1>Shopify</h1>
+                <h1>Shopping Cart</h1>
             </Link>
             <div className="nav-links">
                 <Link to="/">Home</Link>
