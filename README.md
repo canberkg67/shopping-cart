@@ -1,6 +1,6 @@
-# Shopify - Shopping Card Project
+# Shopping Card Project
 
-Shopify is a shopping app portfolio project that is built with React. It displays products from Fake Store API and supports browsing and filtering of products.
+This is a shopping app example that is built with React. It displays products from Fake Store API and supports browsing and filtering of products.
 
 ## Features
 
